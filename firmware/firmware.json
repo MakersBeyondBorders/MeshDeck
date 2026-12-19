@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "MeshDeckNode",
+    "revision": "1.0.0-rc.1"
+  },
+  "target": {
+    "board": "Arduino Nano 33 BLE Sense Rev2",
+    "board_id": "arduino:mbed_nano:nano33ble",
+    "mcu": "nRF52840",
+    "language": "arduino",
+    "framework": "Arduino Mbed OS Nano Boards",
+    "versions": {
+      "board_core": "4.6.0",
+      "arduino_cli": "1.6.1",
+      "arm_none_eabi_gcc": "7-2017q4"
+    }
+  },
+  "entrypoint": "MeshDeckNode/MeshDeckNode.ino",
+  "native_config": [
+    "MeshDeckNode/sketch.yaml"
+  ],
+  "required_files": [
+    "README.md",
+    "wiring.csv",
+    "VALIDATION.md",
+    "DEPENDENCIES.md",
+    "MeshDeckNode/Frame.h",
+    "tests/frames.cpp",
+    "MeshDeckNode-Guide.html",
+    "LICENSE"
+  ],
+  "dependencies": [
+    {
+      "name": "ArduinoBLE",
+      "version": "2.1.1",
+      "source": "https://github.com/arduino-libraries/ArduinoBLE",
+      "license": "LGPL-2.1",
+      "delivery": "managed"
+    },
+    {
+      "name": "Arduino_SpiNINA",
+      "version": "0.0.2",
+      "source": "https://github.com/arduino-libraries/Arduino_SpiNINA",
+      "license": "MPL-2.0",
+      "delivery": "managed"
+    },
+    {
+      "name": "Arduino_BMI270_BMM150",
+      "version": "1.2.4",
+      "source": "https://github.com/arduino-libraries/Arduino_BMI270_BMM150",
+      "license": "LGPL-2.1",
+      "delivery": "managed"
+    },
+    {
+      "name": "Arduino_APDS9960",
+      "version": "1.0.4",
+      "source": "https://github.com/arduino-libraries/Arduino_APDS9960",
+      "license": "LGPL-2.1",
+      "delivery": "managed"
+    }
+  ],
+  "requirements": [
+    "Sample onboard acceleration, gyroscope and clear channel",
+    "Publish GS1 via BLE and USB for MeshDeck"
+  ],
+  "assumptions": [
+    "Sense Rev2 chosen for integrated sensors.",
+    "Relative light in clear counts.",
+    "MeshDeck forwards approved reports via an independent radio."
+  ],
+  "unresolved": [
+    "Physical sensor verification and concurrent Bluefy links pending."
+  ],
+  "validation": {
+    "source_review": {
+      "status": "pass",
+      "summary": "Checked onboard buses, driver API, flags and transport against pinned libraries and variant.",
+      "evidence": [
+        "DEPENDENCIES.md",
+        "wiring.csv"
+      ]
+    },
+    "syntax": {
+      "status": "pass",
+      "summary": "Host frame test and target compiler passed.",
+      "evidence": [
+        "evidence/frames.txt",
+        "evidence/build.txt"
+      ]
+    },
+    "target_build": {
+      "status": "pass",
+      "summary": "Arduino Mbed Nano build and link passed.",
+      "evidence": [
+        "evidence/build.txt",
+        "evidence/versions.txt",
+        "evidence/SHA256SUMS"
+      ],
+      "command": "arduino-cli compile --fqbn arduino:mbed_nano:nano33ble --jobs 5 --output-dir build MeshDeckNode",
+      "artifacts": [
+        "binaries/MeshDeckNode.ino.bin"
+      ]
+    },
+    "simulation": {
+      "status": "pass",
+      "summary": "Host C++ frames with simulated BLE and USB consumers. No MCU simulation.",
+      "evidence": [
+        "evidence/frames.txt",
+        "evidence/app-tests.txt"
+      ]
+    },
+    "hardware": {
+      "status": "not_run",
+      "summary": "No physical Nano or radio attached.",
+      "evidence": []
+    }
+  }
+}

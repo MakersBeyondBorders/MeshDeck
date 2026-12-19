@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeshDeck Node • Green Shoe Garage</title><style>
+body{max-width:760px;margin:auto;padding:24px;font:16px/1.55 system-ui,sans-serif;background:#f8f9f4;color:#162723}h1{font-size:44px;margin:0;color:#204c38}h2{border-top:2px solid #89b766;padding-top:12px;margin-top:40px}a{color:#226346}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px;border:1px solid #cbd5c8}th{background:#e3eddf}tr:nth-child(even){background:#edf2ea}pre{padding:15px;background:#132923;color:#d6ffc4;border-radius:9px;white-space:pre-wrap}code,td{overflow-wrap:anywhere}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}li{margin-bottom:8px}@media print{body{background:white;padding:0;font-size:10pt}h1{font-size:25pt}h2{font-size:15pt;margin-top:12pt}pre{color:black;background:#eee}table{font-size:9pt}}
+</style><main>
+<h1 id="meshdeck-node">MeshDeck Node</h1>
+<p><strong>Green Shoe Garage · Arduino companion 1.0.0-rc.1 · MeshDeck
+2.5.0-rc.1</strong></p>
+<p>Use an <strong>Arduino Nano 33 BLE Sense Rev2</strong> to measure
+acceleration, angular velocity and ambient light. The Nano sends
+readings to MeshDeck over Bluetooth Low Energy or USB. MeshDeck can
+forward a report to a MeshPocket or another connected Meshtastic
+radio.</p>
+<p><strong>Bench status</strong> — The sketch compiled and linked. The
+software tests used generated readings. Physical Bluetooth, optical
+response and over-the-air delivery still need a bench test.</p>
+<h2 id="1--what-to-connect">1 · What to connect</h2>
+<p>Use the Sense <strong>Rev2</strong> with its onboard BMI270 and
+APDS9960. The original Sense, the plain Nano 33 BLE and the UNO R4 use
+different hardware. They are outside the scope of this sketch.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nano 33 BLE Sense Rev2</td>
+<td>Micro-USB data cable to your computer for upload</td>
+</tr>
+<tr class="even">
+<td>BMI270 motion sensor</td>
+<td>Already connected on the internal I²C bus</td>
+</tr>
+<tr class="odd">
+<td>APDS9960 color and light sensor</td>
+<td>Already connected. Keep the sensor window clear.</td>
+</tr>
+<tr class="even">
+<td>Phone or laptop</td>
+<td>Bluetooth to the Nano or USB data cable on a supported laptop</td>
+</tr>
+<tr class="odd">
+<td>MeshPocket, optional</td>
+<td>Separate Bluetooth connection from the same browser, or use another
+compatible radio via USB or HTTP</td>
+</tr>
+</tbody>
+</table>
+<p>No breadboard, jumpers or connection between the two boards is
+needed. After upload, power the Nano from a USB supply or power bank. Do
+not apply 5 V to its 3.3 V GPIO.</p>
+<h2 id="2--install-and-upload">2 · Install and upload</h2>
+<ol type="1">
+<li>Extract the firmware ZIP. Open
+<strong>MeshDeckNode/MeshDeckNode.ino</strong> in Arduino IDE 2. Leave
+Frame.h in the same folder.</li>
+<li>In Boards Manager install <strong>Arduino Mbed OS Nano Boards
+4.6.0</strong>. Select <strong>Arduino Nano 33 BLE</strong>. This board
+menu entry covers the Sense Rev2.</li>
+<li>In Library Manager install ArduinoBLE 2.1.1, Arduino_BMI270_BMM150
+1.2.4 and Arduino_APDS9960 1.0.4. Accept dependencies, including
+Arduino_SpiNINA 0.0.2.</li>
+<li>Select the Nano's USB port. Choose Verify, then Upload. Wait for the
+IDE to report success.</li>
+<li>To identify multiple boards, change the NodeName string in the
+sketch and upload again. Keep it short, for example GSG-Node-02. This
+client handles one sensor node at a time.</li>
+</ol>
+<h3 id="command-line-alternative">Command-line alternative</h3>
+<p>Run these commands from the extracted firmware directory. Replace
+PORT with the Nano's actual serial port. Confirm the identified device
+before uploading.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> core update-index</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> core install arduino:mbed_nano@4.6.0</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> lib update-index</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> lib install Arduino_SpiNINA@0.0.2 ArduinoBLE@2.1.1</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> lib install Arduino_BMI270_BMM150@1.2.4 Arduino_APDS9960@1.0.4</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> board list</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> compile <span class="at">--fqbn</span> arduino:mbed_nano:nano33ble <span class="at">--output-dir</span> build MeshDeckNode</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">arduino-cli</span> upload <span class="at">--fqbn</span> arduino:mbed_nano:nano33ble <span class="at">--port</span> PORT <span class="at">--input-dir</span> build MeshDeckNode</span></code></pre></div>
+<p>The included binary is the Nano application image without a
+bootloader. Use the Arduino board package's upload recipe. Do not write
+it at flash address zero or erase the bootloader. The normal source
+upload above is the preferred route.</p>
+<h2 id="3--connect-in-meshdeck">3 · Connect in MeshDeck</h2>
+<ol type="1">
+<li>Open the HTTPS client directly in Bluefy on iPhone or Chrome on
+Android. Reload online if the footer still shows v2.3. For local
+measurement you can skip the radio entirely.</li>
+<li>If you want to forward reports, connect your <strong>MeshPocket
+first</strong> using Connect radio. Let its node ID and channels
+synchronize. Close competing Bluetooth clients.</li>
+<li>Open <strong>Tools → Sensor Hub</strong>. Stop any active phone
+acquisition or simulator. Choose <strong>Connect Arduino</strong> and
+select <strong>GSG-Node-01</strong>. Allow Bluetooth if prompted.</li>
+<li>Look for LIVE, an increasing frame count and numeric readings. The
+app never starts transmitting automatically when you connect.</li>
+<li>Desktop alternative — Close Serial Monitor and other programs
+holding the Nano port. Choose <strong>USB serial inside the Arduino
+sensor node card</strong> in Chrome or another Web Serial browser.
+Select the Nano. The USB serial control on the radio connections page
+expects a Meshtastic radio instead.</li>
+</ol>
+<p>While connected, the Nano replaces the phone as the sensor source.
+Stop all, Disconnect node, navigating away from Sensor Hub, hiding the
+page or losing a connection ends acquisition and clears automatic
+reporting. Disconnect node leaves the radio session open. A stalled
+stream is stopped after about two seconds in the foreground. Bluetooth
+and USB data are unencrypted at the application layer. The node accepts
+no control commands. Use it in a trusted environment.</p>
+<h2 id="4--check-and-interpret-readings">4 · Check and interpret
+readings</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Board resting flat</td>
+<td>Acceleration magnitude near 9.81 m/s² before zeroing. Gravity is
+included.</td>
+</tr>
+<tr class="even">
+<td>Tilt the board slowly</td>
+<td>Gravity shifts between axes.</td>
+</tr>
+<tr class="odd">
+<td>Turn it, then stop</td>
+<td>Gyroscope values change and settle near zero °/s.</td>
+</tr>
+<tr class="even">
+<td>Cover and uncover the sensor</td>
+<td>Clear-channel counts drop and rise.</td>
+</tr>
+<tr class="odd">
+<td>Record CSV, move the node, end recording</td>
+<td>Export CSV includes Arduino BLE or Arduino USB as the source.</td>
+</tr>
+</tbody>
+</table>
+<p>Light is <strong>relative brightness</strong>, calculated as 100 ×
+clear counts / reference and capped at 100%. The default 4096-count
+reference is a display scale. It does not calibrate illuminance. To
+define a working reference, observe the raw clear count under your
+preferred bright condition, disconnect the node, enter that positive
+count under Setup &amp; light reference, then reconnect. If counts
+plateau, reduce the illumination. Relative brightness cannot be sent as
+standard lux.</p>
+<p>The node checks sensors about every 10 ms and emits one 20-byte frame
+every 40 ms. The app logs at most one sample per frame, capped at 25 Hz.
+Lower local targets decimate arriving frames. Clock jitter and Bluetooth
+scheduling affect actual timing. Missed frames refer to sequence gaps
+before decimation. The 10-second peak and moving average use samples
+processed by the client. This is a field instrument for experiments, not
+a calibrated impact recorder.</p>
+<h2 id="5--forward-a-report">5 · Forward a report</h2>
+<p>Choose a configured channel. Select <strong>Text</strong> for
+ordinary Meshtastic clients or <strong>MeshDeck binary</strong> for
+another MeshDeck station. Inspect the preview, choose Review &amp; send
+once and confirm the destination. The second client displays binary
+reports under Sensor Hub → Received telemetry. Their sender is the
+forwarding radio. The binary fields use the existing MeshDeck port 320
+format.</p>
+<p>Periodic reports and threshold alerts require separate confirmation.
+Automatic reports use a minimum one-minute gap. A sensor validity change
+disarms them. Start with one manual packet and check the receiving
+station. A successful Bluetooth write alone cannot prove radio
+delivery.</p>
+<p>The Nano has no LoRa transmitter. For the Bluetooth-only setup, the
+browser must maintain both links at the same time. If adding the Nano
+drops the MeshPocket in Bluefy, use a laptop with the Nano on USB and
+the radio on Bluetooth, or a compatible network radio and the Nano on
+Bluetooth.</p>
+<h2 id="6--troubleshoot">6 · Troubleshoot</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Brief LED flash about every two seconds</td>
+<td>Normal idle behavior, also used during USB-only operation</td>
+</tr>
+<tr class="even">
+<td>Steady LED</td>
+<td>A Bluetooth client subscribed to notifications</td>
+</tr>
+<tr class="odd">
+<td>Rapid blink</td>
+<td>BLE initialization or at least one sensor stream is unavailable.
+Check the node status and restart the board.</td>
+</tr>
+<tr class="even">
+<td>No Nano in the picker</td>
+<td>Confirm board revision and firmware, disconnect other centrals and
+check browser permissions. Select the Arduino button, not Connect
+radio.</td>
+</tr>
+<tr class="odd">
+<td>USB opens without valid data</td>
+<td>Confirm the selected port. At 115200 baud Serial Monitor should show
+MD followed by a colon and 40 hex characters. Close it before
+reconnecting.</td>
+</tr>
+<tr class="even">
+<td>Upload fails</td>
+<td>Check the data cable. Double-tap reset to enter the bootloader,
+reselect its port and upload again.</td>
+</tr>
+<tr class="odd">
+<td>No firmware sensor values</td>
+<td>Initialization failures retry every 10 seconds. Stale axes disappear
+after 200 ms and stale light after 500 ms. Reset if the bus or BLE
+controller remains unresponsive.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7--local-protocol">7 · Local protocol</h2>
+<p>BLE service <code>e4328400-7df2-47cb-91eb-65deaa266311</code> offers
+one read and notify characteristic
+<code>e4328401-7df2-47cb-91eb-65deaa266311</code>. USB carries the same
+frame as uppercase hex with an MD: prefix and LF terminator. Integers
+are little endian.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Offset</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–2</td>
+<td>ASCII GS, then version byte 1</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Valid fields. Bit 0 acceleration, bit 1 gyroscope, bit 2 clear
+light</td>
+</tr>
+<tr class="odd">
+<td>4–5</td>
+<td>Sequence counter, unsigned, rolls over at 65536</td>
+</tr>
+<tr class="even">
+<td>6–11</td>
+<td>Signed X, Y, Z in thousandths of g</td>
+</tr>
+<tr class="odd">
+<td>12–17</td>
+<td>Signed X, Y, Z in tenths of a degree per second</td>
+</tr>
+<tr class="even">
+<td>18–19</td>
+<td>Unsigned clear-channel count</td>
+</tr>
+</tbody>
+</table>
+<p>Example generated by the C++ test, with all fields valid and clear
+count 2048.</p>
+<pre class="text"><code>MD:47530107FEFF06FFF401E8037D00E7FF01000008</code></pre>
+<h2 id="references">References</h2>
+<ul>
+<li><a
+href="https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/">Arduino
+Nano 33 BLE Sense Rev2</a> and <a
+href="https://docs.arduino.cc/resources/schematics/ABX00069-schematics.pdf">schematic</a></li>
+<li><a
+href="https://github.com/arduino-libraries/ArduinoBLE">ArduinoBLE</a>,
+<a
+href="https://github.com/arduino-libraries/Arduino_BMI270_BMM150">BMI270
+driver</a> and <a
+href="https://github.com/arduino-libraries/Arduino_APDS9960">APDS9960
+driver</a></li>
+<li><a href="https://docs.arduino.cc/arduino-cli/">Arduino CLI</a> and
+<a href="https://github.com/arduino/ArduinoCore-mbed">Arduino Mbed
+core</a></li>
+</ul>
+</main></html>

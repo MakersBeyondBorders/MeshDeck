@@ -1,0 +1,8 @@
+Device,Signal,Board pin,MCU pin,Bus,Address,Supply,Logic,Pullups,Notes
+Nano 33 BLE Sense Rev2,Power and USB data,Micro-USB,Native USB,USB CDC,NA,USB 5 V input,USB,NA,Use a data cable
+BMI270,Data,SDA1,P0.14,Wire1,0x68,Onboard regulated,3.3 V,Onboard,Internal only
+BMI270,Clock,SCL1,P0.15,Wire1,0x68,Onboard regulated,3.3 V,Onboard,Internal only
+APDS9960,Data,SDA1,P0.14,Wire1,0x39,Onboard regulated,3.3 V,Onboard,Internal only
+APDS9960,Clock,SCL1,P0.15,Wire1,0x39,Onboard regulated,3.3 V,Onboard,Internal only
+Status LED,Indicator,D13,P0.13,GPIO,NA,Onboard regulated,3.3 V,NA,LED_BUILTIN
+MeshPocket,Radio,No physical wire,NA,Bluetooth to client,NA,Separate,NA,NA,Optional

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MeshDeck</string>
+    <string name="title_activity_main">MeshDeck</string>
+    <string name="package_name">com.greenshoegarage.meshdeck</string>
+    <string name="custom_url_scheme">com.greenshoegarage.meshdeck</string>
+</resources>

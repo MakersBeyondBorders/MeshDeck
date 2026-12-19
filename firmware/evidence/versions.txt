@@ -1,0 +1,9 @@
+arduino-cli  Version: 1.6.1 Commit: 36efbd95c Date: 2026-12-17T17:11:23Z
+ID                Installed Latest Name
+arduino:mbed_nano 4.6.0     4.6.0  Arduino Mbed OS Nano Boards
+
+Name                  Installed Available   Location Description
+Arduino_APDS9960      1.0.4     -           user     -
+Arduino_BMI270_BMM150 1.2.4     -           user     -
+Arduino_SpiNINA       0.0.2     -           user     -
+ArduinoBLE            2.1.1     -           user     -

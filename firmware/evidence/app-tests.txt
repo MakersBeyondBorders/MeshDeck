@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> gsg-meshdeck@2.5.0-rc.1 test
+> node test.mjs && node extended.mjs && node transports.mjs && node sensor-test.mjs && node arduino-test.mjs && node offline.mjs && node audit.mjs
+
+PASS demo isolation, config sync, UTF-8 limit, broadcast, escaped RX, DM, failed write, ACK, disconnect, reconnect
+PASS 351 peers, reply ID, emoji flag, search, favorites, filtered node profiles, transcript, alias and draft restoration
+PASS mapping, waypoint, topology, traceroute, replay
+PASS reviewed settings and offline notebook
+PASS path loss and range capture
+PASS dashboard, power samples and availability
+PASS http sync, message, local-only reviewed configuration and preserved fields
+PASS usb sync, message, local-only reviewed configuration and preserved fields
+PASS camera brightness, lux exclusion, track cleanup
+PASS paired simulated radios, motion, CSV buffer, loopback, consent, text, binary, malformed frame, standard lux, triggers, cooldown, periodic reports, page hide, permission denial and disconnect
+PASS C++ fixtures via BLE and fragmented USB, units, CSV, malformed and duplicate rejection, sequence wrap/gap, channel relay, independent radio, sensor faults, stale timeout and disarm
+PASS service worker simulation, version cleanup and offline assets
+Start []
+Demo []
+Peers []
+Map []
+Monitor []
+Dashboard []
+Tools []
+Sensor Hub []
+Tools again []
+Field notebook []
